@@ -1,4 +1,4 @@
-# VELAURA — Interactive E-Commerce Website
+﻿# VELAURA — Interactive E-Commerce Website
 
 Final project for **MIS326 Web Programming** (İzmir Bakırçay University · Department of MIS).
 
@@ -11,7 +11,7 @@ Final project for **MIS326 Web Programming** (İzmir Bakırçay University · De
 
 ## Project Structure
 ```text
-veloura-shop/
+velaura-shop/
 ├── index.html
 ├── shop.html
 ├── product-detail.html
