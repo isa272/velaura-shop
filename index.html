@@ -1,0 +1,159 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VELAURA | Style, Footwear &amp; Watches</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SOL AÇILIR KAPANIR MENÜ (SIDEBAR DRAWER) ===== -->
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <aside id="side-drawer" class="side-drawer" aria-label="Side Menu">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-logo" translate="no">VELAURA</a>
+      <button id="close-drawer-btn" class="drawer-close" aria-label="Close Menu">&times;</button>
+    </div>
+
+    <div>
+      <p class="drawer-section-title">Pages</p>
+      <ul class="drawer-list">
+        <li><a href="index.html">Home <span>→</span></a></li>
+        <li><a href="shop.html">All Products <span>→</span></a></li>
+        <li><a href="cart.html">Shopping Cart <span class="cart-badge">0</span></a></li>
+        <li><a href="about.html">About &amp; Contact <span>→</span></a></li>
+        <li><a href="login.html">Login / Account <span>→</span></a></li>
+      </ul>
+    </div>
+
+        <div>
+      <p class="drawer-section-title">Categories</p>
+      <ul class="drawer-list">
+        <li>
+          <button type="button" class="accordion-btn" data-target="clothing-sublist">
+            Clothing <span class="accordion-arrow">▸</span>
+          </button>
+          <ul id="clothing-sublist" class="drawer-sublist">
+            <li><a href="shop.html?category=Clothing">All Clothing <span>→</span></a></li>
+            <li><a href="shop.html?category=Clothing&sub=Jackets">Jackets <span>→</span></a></li>
+            <li><a href="shop.html?category=Clothing&sub=Shirts">Shirts <span>→</span></a></li>
+            <li><a href="shop.html?category=Clothing&sub=Dresses">Dresses <span>→</span></a></li>
+          </ul>
+        </li>
+        <li><a href="shop.html?category=Shoes">Shoes <span>→</span></a></li>
+        <li><a href="shop.html?category=Watches">Watches <span>→</span></a></li>
+        <li><a href="shop.html?category=Wishlist">My Wishlist <span>♥</span></a></li>
+      </ul>
+    </div>
+
+    <div>
+      <p class="drawer-section-title">Appearance</p>
+      <ul class="drawer-list">
+        <li><button class="theme-toggle-btn">Switch to Dark Mode ☾</button></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ===== ÜST NAVBAR (ORTALANMIŞ MARKA + SAĞ/SOL DENGELİ YERLEŞİM) ===== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <button id="open-drawer-btn" class="menu-toggle-btn" aria-label="Open Menu">☰ Menu</button>
+        <ul class="nav-links">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="shop.html">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-center">
+        <a href="index.html" class="brand-logo" translate="no">VELAURA</a>
+      </div>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="cart.html">Cart <span class="cart-badge">0</span></a></li>
+          <li><a href="login.html" id="nav-auth-link">Login / Account</a></li>
+        </ul>
+        <div class="nav-tools">
+          <a href="shop.html?category=Wishlist" class="nav-pill-btn" aria-label="Wishlist">♥ <span class="wishlist-badge wishlist-count">0</span></a>
+          <select id="currency-select" class="currency-select notranslate" translate="no" aria-label="Currency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="TRY">TRY (₺)</option>
+          </select>
+          <button class="theme-switch theme-toggle-btn" aria-label="Toggle Light and Dark Mode" title="Toggle Theme">
+            <span class="theme-icon sun-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </span>
+            <span class="theme-icon moon-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== HERO & HOŞ GELDİN ALANI + 3 DİKEY KOMBİN KARTI ===== -->
+    <section class="hero-section">
+      <div class="container">
+        <!-- Giriş yapıldığında "Welcome, [İsim]!" yazar -->
+        <div id="welcome-pill" class="welcome-pill">Welcome to VELAURA · New Season 2026</div>
+
+        <h1 class="hero-title">Define Your <span class="highlight">Signature</span> Look</h1>
+        <p class="hero-subtitle">Curated clothing, luxury footwear, and precision watches styled into complete ready-to-wear outfits.</p>
+
+        <!-- Farklı tarzlarda dönen karşılama sloganı -->
+        <div class="style-slogan-bar">
+          <span class="slogan-dot"></span>
+          <span id="rotating-slogan">Curated outfits that unite clothing, footwear &amp; timepieces.</span>
+        </div>
+
+        <!-- 3 Dikey Yuvarlatılmış Kombin Kartı (home.js ile dinamik doldurulur) -->
+        <div id="outfits-grid" class="outfits-grid"></div>
+
+        <!-- Ortalanmış Eyleme Geçirici (CTA) Buton -->
+        <div class="hero-cta-wrap">
+          <a href="shop.html" class="btn btn-accent btn-shop-now">Shop Now →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== ÖNE ÇIKAN ÜRÜNLER (FEATURED PRODUCTS) ===== -->
+    <section class="section section-soft">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">Featured Pieces</h2>
+            <p class="section-subtitle">Most-loved jackets, sneakers, and watches of the season.</p>
+          </div>
+          <a href="shop.html" class="btn btn-outline">View All Products →</a>
+        </div>
+
+        <div id="featured-grid" class="products-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:'Playfair Display', serif; font-size:1.2rem;">VELAURA</strong>
+        <p style="font-size:0.85rem; margin-top:4px;">&copy; 2026 VELAURA Fashion &amp; Timepieces · MIS326 Web Programming Project</p>
+      </div>
+      <div id="live-rate-badge" class="rate-badge notranslate" translate="no">Loading live currency rates...</div>
+    </div>
+  </footer>
+
+  <!-- Script Dosyaları -->
+  <script src="js/products.js"></script>
+  <script src="js/currency-api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/home.js"></script>
+</body>
+</html>

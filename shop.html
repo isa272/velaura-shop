@@ -1,0 +1,170 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | VELAURA</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ===== SOL AÇILIR KAPANIR MENÜ ===== -->
+  <div id="drawer-overlay" class="drawer-overlay"></div>
+  <aside id="side-drawer" class="side-drawer" aria-label="Side Menu">
+    <div class="drawer-header">
+      <a href="index.html" class="brand-logo" translate="no">VELAURA</a>
+      <button id="close-drawer-btn" class="drawer-close" aria-label="Close Menu">&times;</button>
+    </div>
+    <div>
+      <p class="drawer-section-title">Pages</p>
+      <ul class="drawer-list">
+        <li><a href="index.html">Home <span>→</span></a></li>
+        <li><a href="shop.html">All Products <span>→</span></a></li>
+        <li><a href="cart.html">Shopping Cart <span class="cart-badge">0</span></a></li>
+        <li><a href="about.html">About &amp; Contact <span>→</span></a></li>
+        <li><a href="login.html">Login / Account <span>→</span></a></li>
+      </ul>
+    </div>
+        <div>
+      <p class="drawer-section-title">Categories</p>
+      <ul class="drawer-list">
+        <li>
+          <button type="button" class="accordion-btn" data-target="clothing-sublist">
+            Clothing <span class="accordion-arrow">▸</span>
+          </button>
+          <ul id="clothing-sublist" class="drawer-sublist">
+            <li><a href="shop.html?category=Clothing">All Clothing <span>→</span></a></li>
+            <li><a href="shop.html?category=Clothing&sub=Jackets">Jackets <span>→</span></a></li>
+            <li><a href="shop.html?category=Clothing&sub=Shirts">Shirts <span>→</span></a></li>
+            <li><a href="shop.html?category=Clothing&sub=Dresses">Dresses <span>→</span></a></li>
+          </ul>
+        </li>
+        <li><a href="shop.html?category=Shoes">Shoes <span>→</span></a></li>
+        <li><a href="shop.html?category=Watches">Watches <span>→</span></a></li>
+        <li><a href="shop.html?category=Wishlist">My Wishlist <span>♥</span></a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="drawer-section-title">Appearance</p>
+      <ul class="drawer-list">
+        <li><button class="theme-toggle-btn">Switch to Dark Mode ☾</button></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ===== ÜST NAVBAR ===== -->
+  <header class="navbar">
+    <div class="navbar-inner">
+      <div class="nav-left">
+        <button id="open-drawer-btn" class="menu-toggle-btn" aria-label="Open Menu">☰ Menu</button>
+        <ul class="nav-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="shop.html" class="active">Shop</a></li>
+          <li><a href="about.html">About Us</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-center">
+        <a href="index.html" class="brand-logo" translate="no">VELAURA</a>
+      </div>
+
+      <div class="nav-right">
+        <ul class="nav-links">
+          <li><a href="cart.html">Cart <span class="cart-badge">0</span></a></li>
+          <li><a href="login.html" id="nav-auth-link">Login / Account</a></li>
+        </ul>
+        <div class="nav-tools">
+          <a href="shop.html?category=Wishlist" class="nav-pill-btn" aria-label="Wishlist">♥ <span class="wishlist-badge wishlist-count">0</span></a>
+          <select id="currency-select" class="currency-select notranslate" translate="no" aria-label="Currency">
+            <option value="USD">USD ($)</option>
+            <option value="EUR">EUR (€)</option>
+            <option value="TRY">TRY (₺)</option>
+          </select>
+          <button class="theme-switch theme-toggle-btn" aria-label="Toggle Light and Dark Mode" title="Toggle Theme">
+            <span class="theme-icon sun-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            </span>
+            <span class="theme-icon moon-icon">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">Shop Collection</h1>
+          <p id="result-count" class="section-subtitle">Loading products...</p>
+        </div>
+      </div>
+
+      <!-- Arama, Kategori, Fiyat ve Sıralama Kontrolleri -->
+      <section class="shop-controls" aria-label="Product Filters">
+        <div class="control-group">
+          <label for="search-input">Search by Name</label>
+          <input type="text" id="search-input" placeholder="e.g. Bomber, Watch, Sneakers...">
+        </div>
+
+        <div class="control-group">
+          <label for="category-filter">Category</label>
+          <select id="category-filter">
+            <option value="All">All Categories</option>
+            <option value="Clothing">Clothing</option>
+            <option value="Shoes">Shoes</option>
+            <option value="Watches">Watches</option>
+            <option value="Wishlist">♥ My Wishlist</option>
+          </select>
+        </div>
+
+        <div class="control-group" id="subcategory-group" style="display:none;">
+          <label for="subcategory-filter">Clothing Type</label>
+          <select id="subcategory-filter">
+            <option value="All">All Clothing</option>
+            <option value="Jackets">Jackets</option>
+            <option value="Shirts">Shirts</option>
+            <option value="Dresses">Dresses</option>
+          </select>
+        </div>
+
+        <div class="control-group">
+          <label id="price-filter-label" for="price-filter">Max Price: <span class="notranslate" translate="no">$1,200.00</span></label>
+          <input type="range" id="price-filter" min="50" max="1200" step="25" value="1200">
+        </div>
+
+        <div class="control-group">
+          <label for="sort-filter">Sort By</label>
+          <select id="sort-filter">
+            <option value="default">Featured</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+            <option value="rating-desc">Highest Rated</option>
+          </select>
+        </div>
+      </section>
+
+      <!-- Dinamik Ürün Gridi -->
+      <section id="shop-grid" class="products-grid" aria-label="Product List"></section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="font-family:'Playfair Display', serif; font-size:1.2rem;">VELAURA</strong>
+        <p style="font-size:0.85rem; margin-top:4px;">&copy; 2026 VELAURA Fashion &amp; Timepieces</p>
+      </div>
+      <div id="live-rate-badge" class="rate-badge notranslate" translate="no">Loading live currency rates...</div>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/currency-api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/shop.js"></script>
+</body>
+</html>
