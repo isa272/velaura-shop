@@ -538,6 +538,7 @@ body.dark-mode .theme-switch .moon-icon {
 .slogan-dot {
   width: 9px;
   height: 9px;
+  flex-shrink: 0;
   border-radius: 50%;
   background-color: var(--accent);
 }
@@ -1143,11 +1144,53 @@ body.dark-mode .theme-switch .moon-icon {
 
 @media (max-width: 768px) {
   .navbar-inner {
-    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 12px;
+    height: 62px;
+    gap: 8px;
+  }
+
+  .nav-left,
+  .nav-center,
+  .nav-right {
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .menu-toggle-btn {
+    padding: 7px 10px;
+    font-size: 0.82rem;
+    gap: 5px;
+  }
+
+  .nav-center .brand-logo {
+    font-size: 1.3rem;
+    letter-spacing: 2.5px;
   }
 
   .nav-pill-btn {
     display: none; /* Küçük mobilde Wishlist sol menüden erişilir */
+  }
+
+  .nav-tools {
+    gap: 6px;
+  }
+
+  .currency-select {
+    padding: 6px 6px;
+    font-size: 0.78rem;
+  }
+
+  .theme-switch {
+    padding: 3px;
+    gap: 2px;
+  }
+
+  .theme-switch .theme-icon {
+    width: 24px;
+    height: 24px;
   }
 
   .shop-controls {
@@ -1156,5 +1199,27 @@ body.dark-mode .theme-switch .moon-icon {
 
   .cart-item {
     grid-template-columns: 72px 1fr;
+  }
+}
+
+@media (max-width: 400px) {
+  .navbar-inner {
+    padding: 0 8px;
+    gap: 4px;
+  }
+
+  .nav-center .brand-logo {
+    font-size: 1.12rem;
+    letter-spacing: 1.5px;
+  }
+
+  .menu-toggle-btn {
+    padding: 6px 8px;
+    font-size: 0.78rem;
+  }
+
+  .currency-select {
+    padding: 5px 4px;
+    font-size: 0.74rem;
   }
 }
