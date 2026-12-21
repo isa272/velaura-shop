@@ -1202,24 +1202,29 @@ body.dark-mode .theme-switch .moon-icon {
   }
 }
 
-@media (max-width: 400px) {
+@media (max-width: 520px) {
   .navbar-inner {
-    padding: 0 8px;
-    gap: 4px;
+    padding: 0 10px;
+    gap: 6px;
+  }
+
+  .theme-switch {
+    display: none; /* Küçük telefonlarda Dark/Light modu sol menüden erişilir */
   }
 
   .nav-center .brand-logo {
-    font-size: 1.12rem;
-    letter-spacing: 1.5px;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
   }
 
   .menu-toggle-btn {
-    padding: 6px 8px;
-    font-size: 0.78rem;
+    padding: 6px 10px;
+    font-size: 0.8rem;
   }
 
   .currency-select {
-    padding: 5px 4px;
-    font-size: 0.74rem;
+    padding: 6px 8px;
+    font-size: 0.78rem;
+    max-width: 96px;
   }
 }
