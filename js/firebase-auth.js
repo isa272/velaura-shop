@@ -1,7 +1,4 @@
-/* =========================================================
-   VELAURA - Modern Firebase Google Login Modülü (firebase-auth.js)
-   Firebase Modular SDK (v11) kullanır (ES Modules).
-   ========================================================= */
+// Google ile giriş işlemleri
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
 import {

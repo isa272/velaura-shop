@@ -1,8 +1,4 @@
-﻿/* =========================================================
-   VELAURA - Kullanıcı Hesap Sistemi (auth.js)
-   Normal Kayıt & Giriş (localStorage) + Ortak Oturum Yönetimi.
-   Google ile Giriş kısmı js/firebase-auth.js (ES Module) içindedir.
-   ========================================================= */
+// Normal kayıt, giriş ve çıkış işlemleri
 
 // Aktif giriş yapmış kullanıcıyı döndürür (yoksa null)
 function getCurrentUser() {
@@ -31,7 +27,7 @@ async function logoutUser() {
   }, 600);
 }
 
-// --- NORMAL KAYIT (REGISTER) ---
+// Normal kayit
 function registerLocalUser(name, email, password) {
   const users = JSON.parse(localStorage.getItem("velaura_users") || "[]");
 
@@ -54,7 +50,7 @@ function registerLocalUser(name, email, password) {
   return { ok: true, message: "Account created! Redirecting..." };
 }
 
-// --- NORMAL GİRİŞ (LOGIN) ---
+// Normal gi̇ri̇ş
 function loginLocalUser(email, password) {
   const users = JSON.parse(localStorage.getItem("velaura_users") || "[]");
   const found = users.find(

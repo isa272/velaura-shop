@@ -1,14 +1,8 @@
-﻿/* =========================================================
-   VELAURA - Ana Stil Dosyası (style.css)
-   Renk Paleti:
-   - Ana Renk (Primary):   #1e0115 (Koyu Mürdüm)
-   - İkincil (Secondary):  #023436 (Derin Petrol Yeşili)
-   - Vurgu (Accent):       #e9590c (Yanık Turuncu)
-   ========================================================= */
+/* Ana stil dosyası */
 
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
 
-/* 1. CSS DEĞİŞKENLERİ (Light Mod - Varsayılan) */
+/* Css deği̇şkenleri̇ */
 :root {
   --primary: #1e0115;
   --secondary: #023436;
@@ -28,7 +22,7 @@
   --transition: 0.25s ease;
 }
 
-/* Dark Mod Değişkenleri (body'ye .dark-mode eklenince devreye girer) */
+/* Dark Mod Değişkenleri */
 body.dark-mode {
   --bg: #12040e;
   --bg-soft: #1b0816;
@@ -39,7 +33,7 @@ body.dark-mode {
   --shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
 }
 
-/* 2. TEMEL SIFIRLAMA */
+/* Temel sifirlama */
 * {
   box-sizing: border-box;
   margin: 0;
@@ -80,7 +74,7 @@ button, input, select, textarea {
   margin: 0 auto;
 }
 
-/* 3. ÜST NAVBAR + SOL AÇILIR MENÜ BUTONU */
+/* Üst navbar + sol açilir menü butonu */
 .navbar {
   background-color: var(--primary);
   color: #ffffff;
@@ -124,7 +118,7 @@ button, input, select, textarea {
   gap: 16px;
 }
 
-/* Sol üst açılır-kapanır menü (Drawer) tetikleyici buton */
+/* Sol üst açılır-kapanır menü tetikleyici buton */
 .menu-toggle-btn {
   background-color: var(--secondary);
   color: #ffffff;
@@ -209,7 +203,7 @@ button, input, select, textarea {
   margin-left: 4px;
 }
 
-/* Güneş / Ay Tema Anahtarı (Yazısız görsel ikonlar) */
+/* Güneş / Ay Tema Anahtarı */
 .theme-switch {
   background-color: var(--secondary);
   border: 1px solid rgba(255, 255, 255, 0.2);
@@ -225,6 +219,8 @@ button, input, select, textarea {
   width: 28px;
   height: 28px;
   border-radius: 50%;
+  font-size: 0.95rem;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -303,10 +299,13 @@ body.dark-mode .theme-switch .moon-icon {
   background-color: var(--accent);
 }
 
-/* 4. SOL AÇILIR KAPANIR MENÜ (SIDEBAR DRAWER) */
+/* Sol açilir kapanir menü */
 .drawer-overlay {
   position: fixed;
-  inset: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: rgba(0, 0, 0, 0.55);
   opacity: 0;
   pointer-events: none;
@@ -399,7 +398,7 @@ body.dark-mode .theme-switch .moon-icon {
   padding-left: 18px;
 }
 
-/* Açılır Menü Alt Kategori (Clothing -> Jackets / Shirts / Dresses) */
+/* Açılır Menü Alt Kategori */
 .drawer-sublist {
   list-style: none;
   display: none;
@@ -428,7 +427,7 @@ body.dark-mode .theme-switch .moon-icon {
   transform: rotate(90deg);
 }
 
-/* 5. BUTONLAR */
+/* Butonlar */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -483,7 +482,7 @@ body.dark-mode .theme-switch .moon-icon {
   color: var(--accent);
 }
 
-/* 6. ANA SAYFA HERO & HOŞ GELDİN ALANI */
+/* Ana sayfa hero & hoş geldi̇n alani */
 .hero-section {
   padding: 48px 0 36px;
   text-align: center;
@@ -503,7 +502,7 @@ body.dark-mode .theme-switch .moon-icon {
 
 .hero-title {
   font-family: 'Playfair Display', serif;
-  font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+  font-size: 3rem;
   color: var(--text);
   line-height: 1.18;
   max-width: 780px;
@@ -543,7 +542,7 @@ body.dark-mode .theme-switch .moon-icon {
   background-color: var(--accent);
 }
 
-/* 7. KOMBİN KARTLARI (TASLAKTAKİ 3 DİKEY YUVARLATILMIŞ KART) */
+/* Kombi̇n kartlari */
 .outfits-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -655,7 +654,7 @@ body.dark-mode .theme-switch .moon-icon {
   letter-spacing: 0.5px;
 }
 
-/* 8. ÜRÜN KARTLARI & GRID */
+/* Ürün kartlari & grid */
 .section {
   padding: 56px 0;
 }
@@ -797,7 +796,7 @@ body.dark-mode .theme-switch .moon-icon {
   color: var(--accent);
 }
 
-/* 9. MAĞAZA FİLTRE ÇUBUĞU (shop.html) */
+/* Mağaza fi̇ltre çubuğu */
 .shop-controls {
   background-color: var(--card-bg);
   border: 1px solid var(--border);
@@ -829,7 +828,7 @@ body.dark-mode .theme-switch .moon-icon {
   font-size: 0.92rem;
 }
 
-/* 10. ÜRÜN DETAY SAYFASI (product-detail.html) */
+/* Ürün detay sayfasi */
 .detail-layout {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -904,7 +903,7 @@ body.dark-mode .theme-switch .moon-icon {
   transform: scale(1.15);
 }
 
-/* 11. SEPET SAYFASI (cart.html) */
+/* Sepet sayfasi */
 .cart-layout {
   display: grid;
   grid-template-columns: 1.8fr 1fr;
@@ -977,7 +976,7 @@ body.dark-mode .theme-switch .moon-icon {
   margin: 14px 0 20px;
 }
 
-/* 12. FORM & GİRİŞ KARTLARI (login.html & about.html) */
+/* Form & gi̇ri̇ş kartlari */
 .auth-card, .form-card {
   max-width: 480px;
   margin: 0 auto;
@@ -1070,7 +1069,7 @@ body.dark-mode .theme-switch .moon-icon {
 .form-msg.error { color: #dc2626; }
 .form-msg.success { color: #16a34a; }
 
-/* 13. TOAST BİLDİRİMİ */
+/* Toast bi̇ldi̇ri̇mi̇ */
 .toast {
   position: fixed;
   bottom: 24px;
@@ -1093,7 +1092,7 @@ body.dark-mode .theme-switch .moon-icon {
   transform: translateY(0);
 }
 
-/* 14. FOOTER */
+/* Footer */
 .footer {
   background-color: var(--primary);
   color: rgba(255, 255, 255, 0.85);
@@ -1117,7 +1116,7 @@ body.dark-mode .theme-switch .moon-icon {
   font-size: 0.82rem;
 }
 
-/* 15. RESPONSIVE (TABLET & MOBİL UYUMLULUK) */
+/* Responsive */
 @media (max-width: 1140px) {
   .nav-links {
     display: none; /* Dar ekranda linkler sol açılır menüden erişilir */
@@ -1195,6 +1194,10 @@ body.dark-mode .theme-switch .moon-icon {
 
   .shop-controls {
     grid-template-columns: 1fr;
+  }
+
+  .hero-title {
+    font-size: 2.1rem;
   }
 
   .cart-item {

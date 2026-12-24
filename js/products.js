@@ -1,17 +1,7 @@
-﻿/* =========================================================
-   VELAURA - Ürünler ve Kombinler Veritabanı (products.js)
-   48 Ürün:
-   - Kıyafetler (21): 7 Ceket, 7 Gömlek, 7 Elbise
-   - Ayakkabılar (7)
-   - Ünlü Marka Saatler (20)
-   Tüm fiyatlar USD ($) cinsinden tutulur; Canlı Döviz API'si
-   ile EUR ve TRY'ye anlık çevrilir.
-   ========================================================= */
+// Ürün ve kombin listesi
 
 const PRODUCTS = [
-  // ========================
-  // 1. CEKETLER (Jackets - 7)
-  // ========================
+  // Ceketler
   {
     id: 1,
     name: "Noir Oversized Bomber Jacket",
@@ -90,9 +80,7 @@ const PRODUCTS = [
     description: "Lightweight weather-resistant navy windbreaker with drawstring waist and striped inner lining."
   },
 
-  // ========================
-  // 2. GÖMLEKLER (Shirts - 7)
-  // ========================
+  // Gömlekler
   {
     id: 8,
     name: "Cobalt & Charcoal Check Shirt",
@@ -171,9 +159,7 @@ const PRODUCTS = [
     description: "Soft stretch-modal ivory top featuring a wide boat neckline and effortless everyday drape."
   },
 
-  // ========================
-  // 3. ELBİSELER (Dresses - 7)
-  // ========================
+  // Elbiseler
   {
     id: 15,
     name: "Obsidian Floor-Length Evening Gown",
@@ -252,9 +238,7 @@ const PRODUCTS = [
     description: "Heritage tartan patterned dress with tailored waist and timeless autumn-winter charm."
   },
 
-  // ========================
-  // 4. AYAKKABILAR (Shoes - 7)
-  // ========================
+  // Ayakkabılar
   {
     id: 22,
     name: "Ember High-Top Street Sneakers",
@@ -326,9 +310,7 @@ const PRODUCTS = [
     description: "Luminous metallic gold evening heels crafted to pair seamlessly with formal gowns and blazers."
   },
 
-  // ========================
-  // 5. ÜNLÜ MARKA SAATLER (Watches - 20)
-  // ========================
+  // Saatler
   {
     id: 29,
     name: "Seiko Stealth Matte Chronograph",
@@ -531,28 +513,27 @@ const PRODUCTS = [
   }
 ];
 
-/* 3 Ana Kombin (Ana sayfadaki 3 dikey yuvarlatılmış kartta gösterilir)
-   Her kombin, yukarıdaki PRODUCTS listesinden 3 gerçek ürünü (kıyafet + ayakkabı + saat) birleştirir. */
+// Ana sayfadaki 3 kombin
 const OUTFITS = [
   {
     id: "streetwear",
     tag: "Street Style",
     title: "Urban Streetwear",
     image: "images/outfit-street.jpg",
-    productIds: [1, 22, 29] // Bomber Jacket + Ember Sneakers + Seiko Stealth Chronograph
+    productIds: [1, 22, 29]
   },
   {
     id: "smart-casual",
     tag: "Daily Luxury",
     title: "Smart Casual",
     image: "images/outfit-casual.jpg",
-    productIds: [2, 26, 48] // Emerald Overcoat + Calvin Klein Heels + Nordic Minimalist Watch
+    productIds: [2, 26, 48]
   },
   {
     id: "evening-classic",
     tag: "Night Edit",
     title: "Evening Classic",
     image: "images/outfit-evening.jpg",
-    productIds: [3, 23, 32] // Midnight Velvet Blazer + Obsidian Chelsea Boots + Rolex Cellini
+    productIds: [3, 23, 32]
   }
 ];

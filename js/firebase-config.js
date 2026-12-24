@@ -1,8 +1,4 @@
-﻿/* =========================================================
-   VELAURA - Firebase Ayar Dosyası (firebase-config.js)
-   Modern ES Module yapısı (Lecture 12 slaytlarına uyumlu).
-   Not: Firebase web apiKey gizli anahtar değildir, GitHub'a yüklenebilir.
-   ========================================================= */
+// Firebase proje ayarları
 
 export const firebaseConfig = {
   apiKey: "AIzaSyARzpij78IiQzi36EtD1EmrAOKZcYF5QG0",

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 </head>
 <body>
 
-  <!-- ===== SOL AÇILIR KAPANIR MENÜ (SIDEBAR DRAWER) ===== -->
+  <!-- Sol açılır menü -->
   <div id="drawer-overlay" class="drawer-overlay"></div>
   <aside id="side-drawer" class="side-drawer" aria-label="Side Menu">
     <div class="drawer-header">
@@ -55,7 +55,7 @@
     </div>
   </aside>
 
-  <!-- ===== ÜST NAVBAR (ORTALANMIŞ MARKA + SAĞ/SOL DENGELİ YERLEŞİM) ===== -->
+  <!-- Üst menü -->
   <header class="navbar">
     <div class="navbar-inner">
       <div class="nav-left">
@@ -83,13 +83,9 @@
             <option value="EUR">EUR (€)</option>
             <option value="TRY">TRY (₺)</option>
           </select>
-          <button class="theme-switch theme-toggle-btn" aria-label="Toggle Light and Dark Mode" title="Toggle Theme">
-            <span class="theme-icon sun-icon">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-            </span>
-            <span class="theme-icon moon-icon">
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-            </span>
+          <button class="theme-switch theme-toggle-btn" title="Toggle Theme">
+            <span class="theme-icon sun-icon">☀</span>
+            <span class="theme-icon moon-icon">☾</span>
           </button>
         </div>
       </div>
@@ -97,10 +93,10 @@
   </header>
 
   <main>
-    <!-- ===== HERO & HOŞ GELDİN ALANI + 3 DİKEY KOMBİN KARTI ===== -->
+    <!-- Giriş alanı ve kombinler -->
     <section class="hero-section">
       <div class="container">
-        <!-- Giriş yapıldığında "Welcome, [İsim]!" yazar -->
+        <!-- Karşılama mesajı -->
         <div id="welcome-pill" class="welcome-pill">Welcome to VELAURA · New Season 2026</div>
 
         <h1 class="hero-title">Define Your <span class="highlight">Signature</span> Look</h1>
@@ -112,17 +108,17 @@
           <span id="rotating-slogan">Curated outfits that unite clothing, footwear &amp; timepieces.</span>
         </div>
 
-        <!-- 3 Dikey Yuvarlatılmış Kombin Kartı (home.js ile dinamik doldurulur) -->
+        <!-- Kombin kartları -->
         <div id="outfits-grid" class="outfits-grid"></div>
 
-        <!-- Ortalanmış Eyleme Geçirici (CTA) Buton -->
+        <!-- Mağaza yönlendirme butonu -->
         <div class="hero-cta-wrap">
           <a href="shop.html" class="btn btn-accent btn-shop-now">Shop Now →</a>
         </div>
       </div>
     </section>
 
-    <!-- ===== ÖNE ÇIKAN ÜRÜNLER (FEATURED PRODUCTS) ===== -->
+    <!-- Öne çıkan ürünler -->
     <section class="section section-soft">
       <div class="container">
         <div class="section-header">
@@ -138,7 +134,7 @@
     </section>
   </main>
 
-  <!-- ===== FOOTER ===== -->
+  <!-- Alt bilgi -->
   <footer class="footer">
     <div class="container footer-inner">
       <div>
@@ -149,7 +145,7 @@
     </div>
   </footer>
 
-  <!-- Script Dosyaları -->
+  <!-- Script dosyaları -->
   <script src="js/products.js"></script>
   <script src="js/currency-api.js"></script>
   <script src="js/auth.js"></script>

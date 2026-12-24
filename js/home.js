@@ -1,96 +1,115 @@
-﻿/* =========================================================
-   VELAURA - Ana Sayfa Scripti (home.js)
-   - Giriş yapmış kullanıcıya "Welcome, [İsim]!" karşılama mesajı
-   - Farklı tarzlarda dönen karşılama sloganları
-   - 3 Dikey Kombin Kartı (Lookbook)
-   - Öne Çıkan Ürünler (Featured Products)
-   ========================================================= */
+// Ana sayfa kombinler ve öne çıkan ürünler
 
-const STYLE_SLOGANS = [
+var STYLE_SLOGANS = [
   "Curated outfits that unite clothing, footwear & timepieces.",
   "Minimal effort, maximum presence — dress in your signature palette.",
   "From street-ready layers to midnight velvet classics.",
   "Every watch, shoe, and jacket styled to complete your look."
 ];
 
-let sloganIndex = 0;
+var sloganIndex = 0;
 
-// Kullanıcı giriş yaptıysa kişiselleştirilmiş karşılama mesajını gösterir
+// Giriş yapan kullanıcıya özel karşılama yazısı
 function renderWelcomeMessage() {
-  const pill = document.getElementById("welcome-pill");
+  var pill = document.getElementById("welcome-pill");
   if (!pill) return;
 
-  const user = getCurrentUser();
+  var user = getCurrentUser();
   if (user && user.name) {
-    pill.textContent = `Welcome, ${user.name}! ✨ Ready to style your day?`;
+    pill.textContent = "Welcome, " + user.name + "! ✨ Ready to style your day?";
   } else {
     pill.textContent = "Welcome to VELAURA · New Season 2026";
   }
 }
 
-// Karşılama sloganını belirli aralıklarla değiştirir
+// Sloganı her 3.8 saniyede bir sıradakiyle değiştir
 function startSloganRotator() {
-  const sloganEl = document.getElementById("rotating-slogan");
+  var sloganEl = document.getElementById("rotating-slogan");
   if (!sloganEl) return;
 
   sloganEl.textContent = STYLE_SLOGANS[0];
-  setInterval(() => {
-    sloganIndex = (sloganIndex + 1) % STYLE_SLOGANS.length;
+  setInterval(function () {
+    sloganIndex = sloganIndex + 1;
+    if (sloganIndex >= STYLE_SLOGANS.length) {
+      sloganIndex = 0;
+    }
     sloganEl.textContent = STYLE_SLOGANS[sloganIndex];
   }, 3800);
 }
 
-// 3 Dikey Yuvarlatılmış Kombin Kartını ekrana çizer
+// ID'ye göre ürün bulma yardımcısı
+function findProductById(id) {
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    if (PRODUCTS[i].id === id) {
+      return PRODUCTS[i];
+    }
+  }
+  return null;
+}
+
+// 3 Dikey Kombin Kartını ekrana yazdır
 function renderOutfits() {
-  const container = document.getElementById("outfits-grid");
+  var container = document.getElementById("outfits-grid");
   if (!container) return;
 
-  container.innerHTML = OUTFITS.map(outfit => {
-    // Kombinin içindeki 3 ürünü bul
-    const items = outfit.productIds.map(id => PRODUCTS.find(p => p.id === id)).filter(Boolean);
-    const totalUSD = items.reduce((sum, p) => sum + p.priceUSD, 0);
+  var html = "";
 
-    const piecesHTML = items
-      .map(p => `<li>• <a href="product-detail.html?id=${p.id}" style="text-decoration:underline;">${p.name}</a></li>`)
-      .join("");
+  for (var i = 0; i < OUTFITS.length; i++) {
+    var outfit = OUTFITS[i];
+    var totalUSD = 0;
+    var piecesHTML = "";
 
-    return `
-      <article class="outfit-card">
-        <div class="outfit-img-wrap">
-          <img src="${outfit.image}" alt="${outfit.title} Outfit">
-          <span class="outfit-tag">${outfit.tag}</span>
-        </div>
-        <div class="outfit-body">
-          <h3>${outfit.title}</h3>
-          <ul class="outfit-pieces">${piecesHTML}</ul>
-          <div class="outfit-footer">
-            <span class="outfit-price notranslate" translate="no">${formatPrice(totalUSD)}</span>
-            <button class="btn btn-accent" style="padding:9px 16px; font-size:0.85rem;" onclick="addOutfitToCart('${outfit.id}')">
-              + Add Outfit
-            </button>
-          </div>
-        </div>
-      </article>
-    `;
-  }).join("");
+    for (var j = 0; j < outfit.productIds.length; j++) {
+      var product = findProductById(outfit.productIds[j]);
+      if (product) {
+        totalUSD = totalUSD + product.priceUSD;
+        piecesHTML +=
+          '<li>• <a href="product-detail.html?id=' + product.id + '" style="text-decoration:underline;">' +
+          product.name +
+          '</a></li>';
+      }
+    }
+
+    html +=
+      '<article class="outfit-card">' +
+        '<div class="outfit-img-wrap">' +
+          '<img src="' + outfit.image + '" alt="' + outfit.title + ' Outfit">' +
+          '<span class="outfit-tag">' + outfit.tag + '</span>' +
+        '</div>' +
+        '<div class="outfit-body">' +
+          '<h3>' + outfit.title + '</h3>' +
+          '<ul class="outfit-pieces">' + piecesHTML + '</ul>' +
+          '<div class="outfit-footer">' +
+            '<span class="outfit-price notranslate" translate="no">' + formatPrice(totalUSD) + '</span>' +
+            '<button class="btn btn-accent" style="padding:9px 16px; font-size:0.85rem;" onclick="addOutfitToCart(\'' + outfit.id + '\')">+ Add Outfit</button>' +
+          '</div>' +
+        '</div>' +
+      '</article>';
+  }
+
+  container.innerHTML = html;
 }
 
-// Öne Çıkan Ürünleri ekrana çizer
+// Öne Çıkan Ürünleri ekrana yazdır
 function renderFeaturedProducts() {
-  const grid = document.getElementById("featured-grid");
+  var grid = document.getElementById("featured-grid");
   if (!grid) return;
 
-  const featured = PRODUCTS.filter(p => p.featured);
-  grid.innerHTML = featured.map(createProductCardHTML).join("");
+  var html = "";
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    if (PRODUCTS[i].featured === true) {
+      html += createProductCardHTML(PRODUCTS[i]);
+    }
+  }
+  grid.innerHTML = html;
 }
 
-// Para birimi değişince ana sayfadaki tüm fiyatları güncelle
 window.onCurrencyChanged = function () {
   renderOutfits();
   renderFeaturedProducts();
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+document.addEventListener("DOMContentLoaded", function () {
   renderWelcomeMessage();
   startSloganRotator();
   renderOutfits();

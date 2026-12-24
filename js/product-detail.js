@@ -1,62 +1,64 @@
-﻿/* =========================================================
-   VELAURA - Ürün Detay Sayfası Scripti (product-detail.js)
-   - URL'deki ?id= parametresine göre ürünü yükler
-   - Etkileşimli yıldız puanlama (localStorage'a kaydeder)
-   - Benzer ürünleri (Related Products) listeler
-   ========================================================= */
+// Ürün detay sayfası ve puanlama
 
-let currentProduct = null;
+var currentProduct = null;
 
 function loadProductDetail() {
-  const params = new URLSearchParams(window.location.search);
-  const productId = Number(params.get("id")) || 1;
-  currentProduct = PRODUCTS.find(p => p.id === productId) || PRODUCTS[0];
+  var params = new URLSearchParams(window.location.search);
+  var productId = Number(params.get("id"));
+  if (!productId) {
+    productId = 1;
+  }
+
+  currentProduct = PRODUCTS[0];
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    if (PRODUCTS[i].id === productId) {
+      currentProduct = PRODUCTS[i];
+      break;
+    }
+  }
 
   renderDetailView();
   renderRelatedProducts();
 }
 
 function renderDetailView() {
-  const container = document.getElementById("detail-container");
+  var container = document.getElementById("detail-container");
   if (!container || !currentProduct) return;
 
-  const rating = getProductRating(currentProduct);
-  const isFav = getWishlist().includes(currentProduct.id);
+  var rating = getProductRating(currentProduct);
+  var wishlist = getWishlist();
+  var isFav = wishlist.indexOf(currentProduct.id) !== -1;
 
-  container.innerHTML = `
-    <div class="detail-layout">
-      <div class="detail-img-card">
-        <img src="${currentProduct.image}" alt="${currentProduct.name}">
-      </div>
-      <div class="detail-meta">
-        <span class="welcome-pill" style="margin-bottom:8px;">${currentProduct.category}</span>
-        <h1>${currentProduct.name}</h1>
-        <div class="product-rating" style="font-size:1.05rem;">
-          ${renderStars(rating)} <span>(${rating.toFixed(1)} / 5.0)</span>
-        </div>
-        <div class="detail-price notranslate" translate="no">${formatPrice(currentProduct.priceUSD)}</div>
-        <p class="detail-desc">${currentProduct.description}</p>
+  var favText = isFav ? "♥ Saved in Wishlist" : "♡ Add to Wishlist";
 
-        <div class="detail-actions">
-          <button class="btn btn-accent" onclick="addToCart(${currentProduct.id})">Add to Cart</button>
-          <button class="btn btn-outline wishlist-btn-detail" onclick="handleDetailWishlist()">
-            ${isFav ? "♥ Saved in Wishlist" : "♡ Add to Wishlist"}
-          </button>
-        </div>
+  var starsHTML = "";
+  for (var n = 1; n <= 5; n++) {
+    var filledClass = n <= Math.round(rating) ? "filled" : "";
+    starsHTML += '<button class="star-btn ' + filledClass + '" onclick="rateProduct(' + n + ')" aria-label="Rate ' + n + ' stars">★</button>';
+  }
 
-        <!-- Bonus Özellik: Kullanıcı Yıldız Puanlama -->
-        <div class="rate-box">
-          <strong>Rate this product:</strong>
-          <div class="star-picker" id="star-picker">
-            ${[1, 2, 3, 4, 5].map(n => `
-              <button class="star-btn ${n <= Math.round(rating) ? "filled" : ""}" onclick="rateProduct(${n})" aria-label="Rate ${n} stars">★</button>
-            `).join("")}
-          </div>
-          <small style="color:var(--text-muted);">Your rating is saved locally in your browser.</small>
-        </div>
-      </div>
-    </div>
-  `;
+  container.innerHTML =
+    '<div class="detail-layout">' +
+      '<div class="detail-img-card">' +
+        '<img src="' + currentProduct.image + '" alt="' + currentProduct.name + '">' +
+      '</div>' +
+      '<div class="detail-meta">' +
+        '<span class="welcome-pill" style="margin-bottom:8px;">' + currentProduct.category + '</span>' +
+        '<h1>' + currentProduct.name + '</h1>' +
+        '<div class="product-rating" style="font-size:1.05rem;">' + renderStars(rating) + ' <span>(' + rating.toFixed(1) + ' / 5.0)</span></div>' +
+        '<div class="detail-price notranslate" translate="no">' + formatPrice(currentProduct.priceUSD) + '</div>' +
+        '<p class="detail-desc">' + currentProduct.description + '</p>' +
+        '<div class="detail-actions">' +
+          '<button class="btn btn-accent" onclick="addToCart(' + currentProduct.id + ')">Add to Cart</button>' +
+          '<button class="btn btn-outline wishlist-btn-detail" onclick="handleDetailWishlist()">' + favText + '</button>' +
+        '</div>' +
+        '<div class="rate-box">' +
+          '<strong>Rate this product:</strong>' +
+          '<div class="star-picker" id="star-picker">' + starsHTML + '</div>' +
+          '<small style="color:var(--text-muted);">Your rating is saved locally in your browser.</small>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
 }
 
 function handleDetailWishlist() {
@@ -65,23 +67,32 @@ function handleDetailWishlist() {
 }
 
 function rateProduct(stars) {
-  const saved = JSON.parse(localStorage.getItem("velaura_ratings") || "{}");
+  var saved = JSON.parse(localStorage.getItem("velaura_ratings") || "{}");
   saved[currentProduct.id] = stars;
   localStorage.setItem("velaura_ratings", JSON.stringify(saved));
-  showToast(`Thanks! You rated this item ${stars} ★`);
+  showToast("Thanks! You rated this item " + stars + " ★");
   renderDetailView();
 }
 
 function renderRelatedProducts() {
-  const grid = document.getElementById("related-grid");
+  var grid = document.getElementById("related-grid");
   if (!grid || !currentProduct) return;
 
-  // Aynı kategoriden diğer ürünleri veya farklı önerileri getir
-  const sameCategory = PRODUCTS.filter(p => p.id !== currentProduct.id && p.category === currentProduct.category);
-  const others = PRODUCTS.filter(p => p.id !== currentProduct.id && p.category !== currentProduct.category);
-  const related = [...sameCategory, ...others].slice(0, 3);
+  var related = [];
 
-  grid.innerHTML = related.map(createProductCardHTML).join("");
+  // Önce aynı kategoriden en fazla 3 ürün seç
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    if (PRODUCTS[i].id !== currentProduct.id && PRODUCTS[i].category === currentProduct.category) {
+      related.push(PRODUCTS[i]);
+      if (related.length === 3) break;
+    }
+  }
+
+  var html = "";
+  for (var j = 0; j < related.length; j++) {
+    html += createProductCardHTML(related[j]);
+  }
+  grid.innerHTML = html;
 }
 
 window.onCurrencyChanged = function () {

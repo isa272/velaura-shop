@@ -1,76 +1,104 @@
-﻿/* =========================================================
-   VELAURA - Mağaza Sayfası Scripti (shop.js)
-   - Kategori (Clothing, Shoes, Watches, Wishlist) ve
-     Alt Kategori (Jackets, Shirts, Dresses) filtreleme
-   - İsme göre canlı arama (sayfa yenilenmeden)
-   - Maksimum fiyat filtresi & sıralama
-   ========================================================= */
+// Mağaza arama, filtreleme ve sıralama
 
 function renderShopProducts() {
-  const grid = document.getElementById("shop-grid");
-  const countEl = document.getElementById("result-count");
+  var grid = document.getElementById("shop-grid");
+  var countEl = document.getElementById("result-count");
   if (!grid) return;
 
-  const searchText = (document.getElementById("search-input")?.value || "").toLowerCase().trim();
-  const category = document.getElementById("category-filter")?.value || "All";
-  const subcategory = document.getElementById("subcategory-filter")?.value || "All";
-  const maxPriceUSD = Number(document.getElementById("price-filter")?.value || 1200);
-  const sortBy = document.getElementById("sort-filter")?.value || "default";
-  const wishlist = getWishlist();
+  var searchInput = document.getElementById("search-input");
+  var catSelect = document.getElementById("category-filter");
+  var subSelect = document.getElementById("subcategory-filter");
+  var priceInput = document.getElementById("price-filter");
+  var sortSelect = document.getElementById("sort-filter");
 
-  // Alt kategori seçicisini sadece Clothing seçiliyken aktif/görünür göster
-  const subGroup = document.getElementById("subcategory-group");
+  var searchText = searchInput ? searchInput.value.toLowerCase().trim() : "";
+  var category = catSelect ? catSelect.value : "All";
+  var subcategory = subSelect ? subSelect.value : "All";
+  var maxPriceUSD = priceInput ? Number(priceInput.value) : 1200;
+  var sortBy = sortSelect ? sortSelect.value : "default";
+  var wishlist = getWishlist();
+
+  // Sadece Clothing seçiliyken alt kategori kutusunu göster
+  var subGroup = document.getElementById("subcategory-group");
   if (subGroup) {
-    subGroup.style.display = category === "Clothing" ? "block" : "none";
+    if (category === "Clothing") {
+      subGroup.style.display = "block";
+    } else {
+      subGroup.style.display = "none";
+    }
   }
 
-  // 1. Filtreleme
-  let filtered = PRODUCTS.filter(product => {
-    const matchesSearch = product.name.toLowerCase().includes(searchText) ||
-                          product.description.toLowerCase().includes(searchText);
-    const matchesCategory =
-      category === "All" ? true :
-      category === "Wishlist" ? wishlist.includes(product.id) :
-      product.category === category;
-    const matchesSub =
-      category !== "Clothing" || subcategory === "All"
-        ? true
-        : product.subcategory === subcategory;
-    const matchesPrice = product.priceUSD <= maxPriceUSD;
+  // 1. Ürünleri filtrele
+  var filtered = [];
+  for (var i = 0; i < PRODUCTS.length; i++) {
+    var product = PRODUCTS[i];
 
-    return matchesSearch && matchesCategory && matchesSub && matchesPrice;
-  });
+    // Arama kontrolü
+    var nameLower = product.name.toLowerCase();
+    var descLower = product.description.toLowerCase();
+    var matchesSearch = nameLower.indexOf(searchText) !== -1 || descLower.indexOf(searchText) !== -1;
+
+    // Kategori kontrolü
+    var matchesCategory = false;
+    if (category === "All") {
+      matchesCategory = true;
+    } else if (category === "Wishlist") {
+      matchesCategory = wishlist.indexOf(product.id) !== -1;
+    } else {
+      matchesCategory = (product.category === category);
+    }
+
+    // Alt kategori kontrolü
+    var matchesSub = true;
+    if (category === "Clothing" && subcategory !== "All") {
+      matchesSub = (product.subcategory === subcategory);
+    }
+
+    // Fiyat kontrolü
+    var matchesPrice = product.priceUSD <= maxPriceUSD;
+
+    if (matchesSearch && matchesCategory && matchesSub && matchesPrice) {
+      filtered.push(product);
+    }
+  }
 
   // 2. Sıralama
   if (sortBy === "price-asc") {
-    filtered.sort((a, b) => a.priceUSD - b.priceUSD);
+    filtered.sort(function (a, b) { return a.priceUSD - b.priceUSD; });
   } else if (sortBy === "price-desc") {
-    filtered.sort((a, b) => b.priceUSD - a.priceUSD);
+    filtered.sort(function (a, b) { return b.priceUSD - a.priceUSD; });
   } else if (sortBy === "rating-desc") {
-    filtered.sort((a, b) => getProductRating(b) - getProductRating(a));
+    filtered.sort(function (a, b) { return getProductRating(b) - getProductRating(a); });
   }
 
   // Sonuç sayısını yazdır
   if (countEl) {
-    const label = category === "Clothing" && subcategory !== "All" ? ` in ${subcategory}` : "";
-    countEl.textContent = `Showing ${filtered.length} product${filtered.length === 1 ? "" : "s"}${label}`;
+    var extra = "";
+    if (category === "Clothing" && subcategory !== "All") {
+      extra = " in " + subcategory;
+    }
+    countEl.textContent = "Showing " + filtered.length + " products" + extra;
   }
 
-  // Ekrana çiz
+  // Ekrana yazdır
   if (filtered.length === 0) {
-    grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">No products matched your filters. Try adjusting your search.</p>`;
+    grid.innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:40px; color:var(--text-muted);">No products matched your filters. Try adjusting your search.</p>';
     return;
   }
 
-  grid.innerHTML = filtered.map(createProductCardHTML).join("");
+  var html = "";
+  for (var k = 0; k < filtered.length; k++) {
+    html += createProductCardHTML(filtered[k]);
+  }
+  grid.innerHTML = html;
 }
 
-// Fiyat slider etiketi güncelleme (Chrome çevirisine karşı korumalı)
+// Fiyat çubuğu etiketini güncelle
 function updatePriceLabel() {
-  const slider = document.getElementById("price-filter");
-  const label = document.getElementById("price-filter-label");
+  var slider = document.getElementById("price-filter");
+  var label = document.getElementById("price-filter-label");
   if (slider && label) {
-    label.innerHTML = `Max Price: <span class="notranslate" translate="no">${formatPrice(Number(slider.value))}</span>`;
+    label.innerHTML = 'Max Price: <span class="notranslate" translate="no">' + formatPrice(Number(slider.value)) + '</span>';
   }
 }
 
@@ -79,14 +107,13 @@ window.onCurrencyChanged = function () {
   renderShopProducts();
 };
 
-document.addEventListener("DOMContentLoaded", () => {
-  // URL'den kategori ve alt kategori geldiyse otomatik seç (örn: shop.html?category=Clothing&sub=Jackets)
-  const params = new URLSearchParams(window.location.search);
-  const urlCat = params.get("category");
-  const urlSub = params.get("sub");
+document.addEventListener("DOMContentLoaded", function () {
+  var params = new URLSearchParams(window.location.search);
+  var urlCat = params.get("category");
+  var urlSub = params.get("sub");
 
-  const catSelect = document.getElementById("category-filter");
-  const subSelect = document.getElementById("subcategory-filter");
+  var catSelect = document.getElementById("category-filter");
+  var subSelect = document.getElementById("subcategory-filter");
 
   if (urlCat && catSelect) {
     catSelect.value = urlCat;
@@ -95,29 +122,28 @@ document.addEventListener("DOMContentLoaded", () => {
     subSelect.value = urlSub;
   }
 
-  // Kategori değişince alt kategoriyi sıfırla
   if (catSelect && subSelect) {
-    catSelect.addEventListener("change", () => {
+    catSelect.addEventListener("change", function () {
       if (catSelect.value !== "Clothing") {
         subSelect.value = "All";
       }
     });
   }
 
-  // Input olaylarını bağla (sayfa yenilenmeden anlık filtreleme)
-  ["search-input", "category-filter", "subcategory-filter", "price-filter", "sort-filter"].forEach(id => {
-    const el = document.getElementById(id);
+  var controlIds = ["search-input", "category-filter", "subcategory-filter", "price-filter", "sort-filter"];
+  for (var i = 0; i < controlIds.length; i++) {
+    var el = document.getElementById(controlIds[i]);
     if (el) {
-      el.addEventListener("input", () => {
+      el.addEventListener("input", function () {
         updatePriceLabel();
         renderShopProducts();
       });
-      el.addEventListener("change", () => {
+      el.addEventListener("change", function () {
         updatePriceLabel();
         renderShopProducts();
       });
     }
-  });
+  }
 
   updatePriceLabel();
   renderShopProducts();

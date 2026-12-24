@@ -1,17 +1,14 @@
-﻿/* =========================================================
-   VELAURA - Ortak Site İşlevleri (main.js)
-   Tüm sayfalarda ortak çalışır:
-   - Sol açılır-kapanır menü (Drawer)
-   - Dark / Light Tema geçişi
-   - Sepet (Cart) ekleme & sayaç güncelleme (localStorage)
-   - Favoriler (Wishlist) ekleme/çıkarma (localStorage)
-   - Yıldızlı ürün puanlarını okuma
-   - Toast bildirim mesajı
-   ========================================================= */
+// Ortak site işlevleri (sepet, favoriler, menü, tema)
 
-// --- 1. SEPET İŞLEMLERİ (localStorage) ---
+var toastTimer = null;
+
+// Sepet i̇şlemleri̇
 function getCart() {
-  return JSON.parse(localStorage.getItem("velaura_cart") || "[]");
+  var data = localStorage.getItem("velaura_cart");
+  if (data) {
+    return JSON.parse(data);
+  }
+  return [];
 }
 
 function saveCart(cart) {
@@ -19,127 +16,187 @@ function saveCart(cart) {
   updateCartBadge();
 }
 
-function addToCart(productId, quantity = 1) {
-  const cart = getCart();
-  const existing = cart.find(item => item.id === productId);
+function addToCart(productId, quantity) {
+  if (!quantity) {
+    quantity = 1;
+  }
 
-  if (existing) {
-    existing.qty += quantity;
-  } else {
+  var cart = getCart();
+  var found = false;
+
+  for (var i = 0; i < cart.length; i++) {
+    if (cart[i].id === productId) {
+      cart[i].qty = cart[i].qty + quantity;
+      found = true;
+      break;
+    }
+  }
+
+  if (!found) {
     cart.push({ id: productId, qty: quantity });
   }
 
   saveCart(cart);
-  const product = PRODUCTS.find(p => p.id === productId);
-  if (product) {
-    showToast(`Added "${product.name}" to your cart.`);
+
+  for (var j = 0; j < PRODUCTS.length; j++) {
+    if (PRODUCTS[j].id === productId) {
+      showToast('Added "' + PRODUCTS[j].name + '" to your cart.');
+      break;
+    }
   }
 }
 
-// Bir kombinin içindeki 3 ürünü birden sepete ekler
+// Kombinin içindeki 3 ürünü birden sepete ekle
 function addOutfitToCart(outfitId) {
-  const outfit = OUTFITS.find(o => o.id === outfitId);
+  var outfit = null;
+  for (var i = 0; i < OUTFITS.length; i++) {
+    if (OUTFITS[i].id === outfitId) {
+      outfit = OUTFITS[i];
+      break;
+    }
+  }
   if (!outfit) return;
 
-  const cart = getCart();
-  outfit.productIds.forEach(pid => {
-    const existing = cart.find(item => item.id === pid);
-    if (existing) {
-      existing.qty += 1;
-    } else {
+  var cart = getCart();
+
+  for (var j = 0; j < outfit.productIds.length; j++) {
+    var pid = outfit.productIds[j];
+    var exists = false;
+
+    for (var k = 0; k < cart.length; k++) {
+      if (cart[k].id === pid) {
+        cart[k].qty = cart[k].qty + 1;
+        exists = true;
+        break;
+      }
+    }
+
+    if (!exists) {
       cart.push({ id: pid, qty: 1 });
     }
-  });
+  }
 
   saveCart(cart);
-  showToast(`Complete "${outfit.title}" outfit (3 items) added to cart!`);
+  showToast('Complete "' + outfit.title + '" outfit (3 items) added to cart!');
 }
 
 function updateCartBadge() {
-  const cart = getCart();
-  const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
-  document.querySelectorAll(".cart-badge").forEach(el => {
-    el.textContent = totalCount;
-  });
+  var cart = getCart();
+  var totalCount = 0;
+  for (var i = 0; i < cart.length; i++) {
+    totalCount = totalCount + cart[i].qty;
+  }
+
+  var badges = document.querySelectorAll(".cart-badge");
+  for (var j = 0; j < badges.length; j++) {
+    badges[j].textContent = totalCount;
+  }
 }
 
-// --- 2. FAVORİLER / WISHLIST (localStorage) ---
+// Favori̇ler / wishlist
 function getWishlist() {
-  return JSON.parse(localStorage.getItem("velaura_wishlist") || "[]");
+  var data = localStorage.getItem("velaura_wishlist");
+  if (data) {
+    return JSON.parse(data);
+  }
+  return [];
 }
 
 function toggleWishlist(productId) {
-  let list = getWishlist();
-  if (list.includes(productId)) {
-    list = list.filter(id => id !== productId);
+  var list = getWishlist();
+  var index = list.indexOf(productId);
+
+  if (index !== -1) {
+    list.splice(index, 1);
     showToast("Removed from Wishlist.");
   } else {
     list.push(productId);
     showToast("Saved to Wishlist!");
   }
+
   localStorage.setItem("velaura_wishlist", JSON.stringify(list));
   updateWishlistUI();
 }
 
 function updateWishlistUI() {
-  const list = getWishlist();
-  document.querySelectorAll(".wishlist-btn").forEach(btn => {
-    const pid = Number(btn.dataset.id);
-    const active = list.includes(pid);
-    btn.classList.toggle("active", active);
-    btn.textContent = active ? "♥" : "♡";
-  });
-  document.querySelectorAll(".wishlist-count").forEach(el => {
-    el.textContent = list.length;
-  });
+  var list = getWishlist();
+
+  var btns = document.querySelectorAll(".wishlist-btn");
+  for (var i = 0; i < btns.length; i++) {
+    var pid = Number(btns[i].getAttribute("data-id"));
+    var active = list.indexOf(pid) !== -1;
+    if (active) {
+      btns[i].classList.add("active");
+      btns[i].textContent = "♥";
+    } else {
+      btns[i].classList.remove("active");
+      btns[i].textContent = "♡";
+    }
+  }
+
+  var counters = document.querySelectorAll(".wishlist-count");
+  for (var j = 0; j < counters.length; j++) {
+    counters[j].textContent = list.length;
+  }
 }
 
-// --- 3. YILDIZ PUANLAMA YARDIMCISI ---
+// Yildiz puanlama
 function getProductRating(product) {
-  const saved = JSON.parse(localStorage.getItem("velaura_ratings") || "{}");
-  return saved[product.id] ? Number(saved[product.id]) : product.rating;
+  var saved = JSON.parse(localStorage.getItem("velaura_ratings") || "{}");
+  if (saved[product.id]) {
+    return Number(saved[product.id]);
+  }
+  return product.rating;
 }
 
 function renderStars(score) {
-  const rounded = Math.round(score);
-  return "★".repeat(rounded) + "☆".repeat(5 - rounded);
+  var rounded = Math.round(score);
+  var stars = "";
+  for (var i = 1; i <= 5; i++) {
+    if (i <= rounded) {
+      stars += "★";
+    } else {
+      stars += "☆";
+    }
+  }
+  return stars;
 }
 
-// --- 4. ORTAK ÜRÜN KARTI OLUŞTURUCU ---
+// Ortak ürün karti html oluşturucu
 function createProductCardHTML(product) {
-  const wishlist = getWishlist();
-  const isFav = wishlist.includes(product.id);
-  const rating = getProductRating(product);
+  var wishlist = getWishlist();
+  var isFav = wishlist.indexOf(product.id) !== -1;
+  var rating = getProductRating(product);
+  var activeClass = isFav ? "active" : "";
+  var heartIcon = isFav ? "♥" : "♡";
 
-  return `
-    <article class="product-card">
-      <div class="product-img-box">
-        <a href="product-detail.html?id=${product.id}">
-          <img src="${product.image}" alt="${product.name}" loading="lazy">
-        </a>
-        <span class="category-badge">${product.category}</span>
-        <button class="wishlist-btn ${isFav ? "active" : ""}" data-id="${product.id}" onclick="toggleWishlist(${product.id})" aria-label="Toggle Wishlist">
-          ${isFav ? "♥" : "♡"}
-        </button>
-      </div>
-      <div class="product-info">
-        <a href="product-detail.html?id=${product.id}" class="product-name">${product.name}</a>
-        <div class="product-rating">${renderStars(rating)} <span>(${rating.toFixed(1)})</span></div>
-        <div class="product-bottom">
-          <span class="product-price notranslate" translate="no">${formatPrice(product.priceUSD)}</span>
-          <button class="btn btn-accent" style="padding:8px 14px; font-size:0.85rem;" onclick="addToCart(${product.id})">Add to Cart</button>
-        </div>
-      </div>
-    </article>
-  `;
+  return (
+    '<article class="product-card">' +
+      '<div class="product-img-box">' +
+        '<a href="product-detail.html?id=' + product.id + '">' +
+          '<img src="' + product.image + '" alt="' + product.name + '" loading="lazy">' +
+        '</a>' +
+        '<span class="category-badge">' + product.category + '</span>' +
+        '<button class="wishlist-btn ' + activeClass + '" data-id="' + product.id + '" onclick="toggleWishlist(' + product.id + ')" aria-label="Toggle Wishlist">' + heartIcon + '</button>' +
+      '</div>' +
+      '<div class="product-info">' +
+        '<a href="product-detail.html?id=' + product.id + '" class="product-name">' + product.name + '</a>' +
+        '<div class="product-rating">' + renderStars(rating) + ' <span>(' + rating.toFixed(1) + ')</span></div>' +
+        '<div class="product-bottom">' +
+          '<span class="product-price notranslate" translate="no">' + formatPrice(product.priceUSD) + '</span>' +
+          '<button class="btn btn-accent" style="padding:8px 14px; font-size:0.85rem;" onclick="addToCart(' + product.id + ')">Add to Cart</button>' +
+        '</div>' +
+      '</div>' +
+    '</article>'
+  );
 }
 
-// --- 5. SOL AÇILIR KAPANIR MENÜ (DRAWER) ---
+// Sol açilir menü
 function initDrawer() {
-  const openBtn = document.getElementById("open-drawer-btn");
-  const closeBtn = document.getElementById("close-drawer-btn");
-  const drawer = document.getElementById("side-drawer");
-  const overlay = document.getElementById("drawer-overlay");
+  var openBtn = document.getElementById("open-drawer-btn");
+  var closeBtn = document.getElementById("close-drawer-btn");
+  var drawer = document.getElementById("side-drawer");
+  var overlay = document.getElementById("drawer-overlay");
 
   if (!drawer || !overlay) return;
 
@@ -157,69 +214,79 @@ function initDrawer() {
   if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
   overlay.addEventListener("click", closeDrawer);
 
-  // Kıyafet (Clothing) alt menüsünü açıp kapatan akordeon
-  document.querySelectorAll(".accordion-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      const targetId = btn.dataset.target;
-      const sublist = document.getElementById(targetId);
+  // Clothing alt menüsü (Jackets / Shirts / Dresses)
+  var accBtns = document.querySelectorAll(".accordion-btn");
+  for (var i = 0; i < accBtns.length; i++) {
+    accBtns[i].addEventListener("click", function () {
+      var targetId = this.getAttribute("data-target");
+      var sublist = document.getElementById(targetId);
       if (sublist) {
         sublist.classList.toggle("open");
-        btn.classList.toggle("open");
+        this.classList.toggle("open");
       }
     });
-  });
+  }
 }
 
-// --- 6. DARK / LIGHT TEMA GEÇİŞİ ---
+// Dark / light tema
 function initTheme() {
-  const savedTheme = localStorage.getItem("velaura_theme") || "light";
+  var savedTheme = localStorage.getItem("velaura_theme");
   if (savedTheme === "dark") {
     document.body.classList.add("dark-mode");
   }
   updateThemeButtons();
 
-  document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
+  var themeBtns = document.querySelectorAll(".theme-toggle-btn");
+  for (var i = 0; i < themeBtns.length; i++) {
+    themeBtns[i].addEventListener("click", function () {
       document.body.classList.toggle("dark-mode");
-      const isDark = document.body.classList.contains("dark-mode");
+      var isDark = document.body.classList.contains("dark-mode");
       localStorage.setItem("velaura_theme", isDark ? "dark" : "light");
       updateThemeButtons();
     });
-  });
+  }
 }
 
 function updateThemeButtons() {
-  const isDark = document.body.classList.contains("dark-mode");
-  document.querySelectorAll(".theme-toggle-btn").forEach(btn => {
-    // Navbar'daki güneş/ay anahtarı sadece CSS ile aktif ikonu gösterir
-    if (btn.classList.contains("theme-switch")) return;
-    btn.textContent = isDark ? "Switch to Light Mode ☀" : "Switch to Dark Mode ☾";
-  });
+  var isDark = document.body.classList.contains("dark-mode");
+  var themeBtns = document.querySelectorAll(".theme-toggle-btn");
+  for (var i = 0; i < themeBtns.length; i++) {
+    if (themeBtns[i].classList.contains("theme-switch")) {
+      continue;
+    }
+    if (isDark) {
+      themeBtns[i].textContent = "Switch to Light Mode ☀";
+    } else {
+      themeBtns[i].textContent = "Switch to Dark Mode ☾";
+    }
+  }
 }
 
-// --- 7. NAVBAR KULLANICI DURUMU & PARA BİRİMİ ---
+// Navbar kullanici durumu & para bi̇ri̇mi̇
 function initNavbarState() {
-  // Giriş yapılmışsa Login linkini kullanıcı adına çevir
-  const user = typeof getCurrentUser === "function" ? getCurrentUser() : null;
-  const authLink = document.getElementById("nav-auth-link");
-  if (authLink && user) {
-    const firstName = user.name.split(" ")[0];
-    authLink.textContent = `Account (${firstName})`;
+  var user = null;
+  if (typeof getCurrentUser === "function") {
+    user = getCurrentUser();
   }
 
-  // Para birimi seçicisini bağla
-  const currencySelect = document.getElementById("currency-select");
+  var authLink = document.getElementById("nav-auth-link");
+  if (authLink && user) {
+    var firstName = user.name.split(" ")[0];
+    authLink.textContent = "Account (" + firstName + ")";
+  }
+
+  var currencySelect = document.getElementById("currency-select");
   if (currencySelect) {
     currencySelect.value = getCurrentCurrency();
-    currencySelect.addEventListener("change", (e) => {
+    currencySelect.addEventListener("change", function (e) {
       setCurrentCurrency(e.target.value);
     });
   }
 }
 
-// --- 8. TOAST BİLDİRİMİ ---
+// Toast bi̇ldi̇ri̇mi̇
 function showToast(message) {
-  let toast = document.getElementById("velaura-toast");
+  var toast = document.getElementById("velaura-toast");
   if (!toast) {
     toast = document.createElement("div");
     toast.id = "velaura-toast";
@@ -229,14 +296,14 @@ function showToast(message) {
   toast.textContent = message;
   toast.classList.add("show");
 
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(() => {
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () {
     toast.classList.remove("show");
   }, 2600);
 }
 
-// Sayfa yüklendiğinde tüm ortak sistemleri başlat
-document.addEventListener("DOMContentLoaded", () => {
+// Sayfa yüklenince başlat
+document.addEventListener("DOMContentLoaded", function () {
   initDrawer();
   initTheme();
   initNavbarState();
