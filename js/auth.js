@@ -2,8 +2,12 @@
 
 // Aktif giriş yapmış kullanıcıyı döndürür (yoksa null)
 function getCurrentUser() {
-  const data = localStorage.getItem("velaura_current_user");
-  return data ? JSON.parse(data) : null;
+  var data = localStorage.getItem("velaura_current_user");
+  if (data) {
+    return JSON.parse(data);
+  } else {
+    return null;
+  }
 }
 
 // Aktif kullanıcıyı kaydet
