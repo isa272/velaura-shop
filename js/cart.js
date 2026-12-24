@@ -72,7 +72,11 @@ function renderCartPage() {
 
   if (subtotalEl) subtotalEl.textContent = formatPrice(subtotalUSD);
   if (shippingEl) {
-    shippingEl.textContent = shippingUSD === 0 ? "Free" : formatPrice(shippingUSD);
+    if (shippingUSD === 0) {
+      shippingEl.textContent = "Free";
+    } else {
+      shippingEl.textContent = formatPrice(shippingUSD);
+    }
   }
   if (totalEl) totalEl.textContent = formatPrice(grandTotalUSD);
 }
@@ -119,7 +123,10 @@ function handleCheckout() {
   }
 
   var user = getCurrentUser();
-  var name = user ? user.name : "Guest";
+  var name = "Guest";
+  if (user) {
+    name = user.name;
+  }
   saveCart([]);
   renderCartPage();
   showToast("Thank you, " + name + "! Your demo order has been placed.");

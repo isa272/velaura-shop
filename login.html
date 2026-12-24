@@ -175,8 +175,13 @@
     // Sekme değiştirici (Login <-> Register)
     function switchAuthTab(mode) {
       const isLogin = mode === "login";
-      document.getElementById("login-form").style.display = isLogin ? "block" : "none";
-      document.getElementById("register-form").style.display = isLogin ? "none" : "block";
+      if (isLogin) {
+        document.getElementById("login-form").style.display = "block";
+        document.getElementById("register-form").style.display = "none";
+      } else {
+        document.getElementById("login-form").style.display = "none";
+        document.getElementById("register-form").style.display = "block";
+      }
       document.getElementById("tab-login").classList.toggle("active", isLogin);
       document.getElementById("tab-register").classList.toggle("active", !isLogin);
       document.getElementById("auth-message").textContent = "";
@@ -212,7 +217,11 @@
       }
 
       const res = loginLocalUser(email, pass);
-      msg.className = "form-msg " + (res.ok ? "success" : "error");
+      if (res.ok) {
+        msg.className = "form-msg success";
+      } else {
+        msg.className = "form-msg error";
+      }
       msg.textContent = res.message;
       if (res.ok) setTimeout(() => window.location.href = "index.html", 800);
     });
@@ -242,7 +251,11 @@
       }
 
       const res = registerLocalUser(name, email, pass);
-      msg.className = "form-msg " + (res.ok ? "success" : "error");
+      if (res.ok) {
+        msg.className = "form-msg success";
+      } else {
+        msg.className = "form-msg error";
+      }
       msg.textContent = res.message;
       if (res.ok) setTimeout(() => window.location.href = "index.html", 800);
     });

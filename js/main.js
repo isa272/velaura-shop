@@ -167,8 +167,12 @@ function createProductCardHTML(product) {
   var wishlist = getWishlist();
   var isFav = wishlist.indexOf(product.id) !== -1;
   var rating = getProductRating(product);
-  var activeClass = isFav ? "active" : "";
-  var heartIcon = isFav ? "♥" : "♡";
+  var activeClass = "";
+  var heartIcon = "♡";
+  if (isFav) {
+    activeClass = "active";
+    heartIcon = "♥";
+  }
 
   return (
     '<article class="product-card">' +
@@ -241,7 +245,11 @@ function initTheme() {
     themeBtns[i].addEventListener("click", function () {
       document.body.classList.toggle("dark-mode");
       var isDark = document.body.classList.contains("dark-mode");
-      localStorage.setItem("velaura_theme", isDark ? "dark" : "light");
+      if (isDark) {
+        localStorage.setItem("velaura_theme", "dark");
+      } else {
+        localStorage.setItem("velaura_theme", "light");
+      }
       updateThemeButtons();
     });
   }

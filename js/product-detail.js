@@ -29,11 +29,17 @@ function renderDetailView() {
   var wishlist = getWishlist();
   var isFav = wishlist.indexOf(currentProduct.id) !== -1;
 
-  var favText = isFav ? "♥ Saved in Wishlist" : "♡ Add to Wishlist";
+  var favText = "♡ Add to Wishlist";
+  if (isFav) {
+    favText = "♥ Saved in Wishlist";
+  }
 
   var starsHTML = "";
   for (var n = 1; n <= 5; n++) {
-    var filledClass = n <= Math.round(rating) ? "filled" : "";
+    var filledClass = "";
+    if (n <= Math.round(rating)) {
+      filledClass = "filled";
+    }
     starsHTML += '<button class="star-btn ' + filledClass + '" onclick="rateProduct(' + n + ')" aria-label="Rate ' + n + ' stars">★</button>';
   }
 

@@ -11,11 +11,20 @@ function renderShopProducts() {
   var priceInput = document.getElementById("price-filter");
   var sortSelect = document.getElementById("sort-filter");
 
-  var searchText = searchInput ? searchInput.value.toLowerCase().trim() : "";
-  var category = catSelect ? catSelect.value : "All";
-  var subcategory = subSelect ? subSelect.value : "All";
-  var maxPriceUSD = priceInput ? Number(priceInput.value) : 1200;
-  var sortBy = sortSelect ? sortSelect.value : "default";
+  var searchText = "";
+  if (searchInput) { searchText = searchInput.value.toLowerCase().trim(); }
+
+  var category = "All";
+  if (catSelect) { category = catSelect.value; }
+
+  var subcategory = "All";
+  if (subSelect) { subcategory = subSelect.value; }
+
+  var maxPriceUSD = 1200;
+  if (priceInput) { maxPriceUSD = Number(priceInput.value); }
+
+  var sortBy = "default";
+  if (sortSelect) { sortBy = sortSelect.value; }
   var wishlist = getWishlist();
 
   // Sadece Clothing seçiliyken alt kategori kutusunu göster
